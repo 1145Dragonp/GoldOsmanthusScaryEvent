@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "gose:block/desk" },
+    "facing=east":  { "model": "gose:block/desk", "y": 90 },
+    "facing=south": { "model": "gose:block/desk", "y": 180 },
+    "facing=west":  { "model": "gose:block/desk", "y": 270 }
+  }
+}
