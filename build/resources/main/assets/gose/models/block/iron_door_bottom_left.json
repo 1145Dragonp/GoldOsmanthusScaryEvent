@@ -1,7 +1,0 @@
-{
-  "parent": "minecraft:block/door_bottom_left",
-  "textures": {
-    "bottom": "gose:block/iron_door_bottom",
-    "top": "gose:block/iron_door_top"
-  }
-}
