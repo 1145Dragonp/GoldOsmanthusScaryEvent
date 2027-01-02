@@ -33,7 +33,7 @@ public class NightSound {
         if (player.level().isClientSide()) {
             return;
         }
-        if (!InSchoolD.isInSchool()) {
+        if (!InSchoolD.isInSchool(player)) {
             return;
         }
         long time = player.level().getDayTime() % DAY_TICKS;

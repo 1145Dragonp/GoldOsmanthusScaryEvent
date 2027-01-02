@@ -43,7 +43,12 @@ public class ScoreCommand {
                         .then(Commands.argument("value", IntegerArgumentType.integer(0))
                                 .executes(ScoreCommand::setScore)));
 
-        score.then(get).then(set);
+        LiteralArgumentBuilder<CommandSourceStack> reset = Commands.literal("reset")
+                .executes(ScoreCommand::resetSelf)
+                .then(Commands.argument("target", EntityArgument.player())
+                        .executes(ScoreCommand::resetTarget));
+
+        score.then(get).then(set).then(reset);
         root.then(score);
         event.getDispatcher().register(root);
     }
@@ -70,5 +75,20 @@ public class ScoreCommand {
         ctx.getSource().sendSuccess(
                 () -> Component.translatable("gose.score.set", value, player.getDisplayName()), false);
         return value;
+    }
+
+    private static int resetSelf(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
+        return reset(ctx, ctx.getSource().getPlayerOrException());
+    }
+
+    private static int resetTarget(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
+        return reset(ctx, EntityArgument.getPlayer(ctx, "target"));
+    }
+
+    private static int reset(CommandContext<CommandSourceStack> ctx, ServerPlayer player) {
+        PlayScore.reset(player);
+        ctx.getSource().sendSuccess(
+                () -> Component.translatable("gose.score.reset", player.getDisplayName()), false);
+        return PlayScore.getScore(player);
     }
 }

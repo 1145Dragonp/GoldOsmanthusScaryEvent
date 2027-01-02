@@ -91,7 +91,11 @@ config="${mod_id}.mixins.json"
     ordering="NONE"
     side="BOTH"
 
-# GeckoLib 4: required for animated models.
+# Timeless & Classics Guns: this mod mixes into its recipe serializer, so it must load after it
+
+
+# GeckoLib 4: required for animated models. gosst registers GeckoLib renderers/animations at load
+# time, so it must come after GeckoLib.
 [[dependencies.${mod_id}]]
     modId="geckolib"
     type="required"

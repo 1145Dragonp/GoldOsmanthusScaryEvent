@@ -27,7 +27,7 @@ public class Eat {
         if (player.level().isClientSide()) {
             return;
         }
-        if (!InSchoolD.isInSchool()) {
+        if (!InSchoolD.isInSchool(player)) {
             return;
         }
         // 只认定可食用物品。

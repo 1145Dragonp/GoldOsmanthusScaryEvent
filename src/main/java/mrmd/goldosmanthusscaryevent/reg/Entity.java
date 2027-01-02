@@ -17,6 +17,7 @@ public class Entity {
     public static final DeferredHolder<EntityType<?>, EntityType<TzrEntity>> tzr = a.register("tzr",
             () -> EntityType.Builder.of(TzrEntity::new, MobCategory.MONSTER)
                     .sized(0.6F, 1.9F)
+                    .clientTrackingRange(80)
                     .build("tzr"));
 
     public static final DeferredHolder<EntityType<?>, EntityType<KzxEntity>> kzx = a.register("kzx",

@@ -41,12 +41,9 @@ public class HaveDZ {
         if (++tickCounter % INTERVAL != 0) {
             return;
         }
-        if (!InSchoolD.isInSchool()) {
-            return;
-        }
         MinecraftServer server = event.getServer();
         for (ServerPlayer player : server.getPlayerList().getPlayers()) {
-            if (hasForbiddenItem(player)) {
+            if (InSchoolD.isInSchool(player) && hasForbiddenItem(player)) {
                 PlayScore.deductOnce(player, SCORE_PENALTY, RULE_ID);
             }
         }

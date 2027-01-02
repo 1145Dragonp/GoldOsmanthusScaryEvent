@@ -24,9 +24,6 @@ public class PVP {
 
     @SubscribeEvent
     public static void onLivingDamage(LivingDamageEvent.Post event) {
-        if (!InSchoolD.isInSchool()) {
-            return;
-        }
         // 打孔子像不算违规。
         if (event.getEntity() instanceof KzxEntity) {
             return;
@@ -36,6 +33,9 @@ public class PVP {
             return;
         }
         if (attacker.level().isClientSide()) {
+            return;
+        }
+        if (!InSchoolD.isInSchool(attacker)) {
             return;
         }
         // 实际造成了伤害才计数。

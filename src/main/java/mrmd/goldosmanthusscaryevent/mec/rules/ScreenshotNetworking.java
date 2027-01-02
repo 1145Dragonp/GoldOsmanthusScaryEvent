@@ -25,7 +25,7 @@ public final class ScreenshotNetworking {
                     if (player.level().isClientSide()) {
                         return;
                     }
-                    if (!InSchoolD.isInSchool()) {
+                    if (!InSchoolD.isInSchool(player)) {
                         return;
                     }
                     PlayScore.deductOnce(player, SCORE_PENALTY, RULE_ID);

@@ -28,14 +28,14 @@ public class BrokenKJ {
         if (!(event.getEntity() instanceof KzxEntity)) {
             return;
         }
-        if (!InSchoolD.isInSchool()) {
-            return;
-        }
         DamageSource source = event.getSource();
         if (!(source.getEntity() instanceof Player attacker)) {
             return;
         }
         if (attacker.level().isClientSide()) {
+            return;
+        }
+        if (!InSchoolD.isInSchool(attacker)) {
             return;
         }
         // 实际造成了伤害才计数。

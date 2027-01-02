@@ -6,7 +6,6 @@ import net.minecraft.world.entity.player.Player;
 
 /**
  * 玩家扣分制：每个玩家初始 5 分，分数直接存进玩家持久化 NBT，重进/重启存档不丢失。
- * <p>
  * 每条规则在重置前对同一玩家只扣一次；扣分后在聊天框打出扣分记录。
  */
 public final class PlayScore {
@@ -19,6 +18,10 @@ public final class PlayScore {
     private static final String SCORE_KEY = "gose_score";
     /** 规则已扣分标记的 NBT 键前缀。 */
     private static final String FLAG_PREFIX = "gose_flag_";
+    /** 扣满（分数到 0）所在自然日（第几天）的 NBT 键；扣满次日才算第 1 天追杀阶段。 */
+    private static final String PENALTY_DAY_KEY = "gose_penalty_day";
+    /** 一天的 tick 数。 */
+    private static final long DAY_TICKS = 24000L;
 
     private PlayScore() {
     }
@@ -43,6 +46,10 @@ public final class PlayScore {
 
         int actual = before - after;
         if (actual > 0) {
+            // 只有本次首次扣满到 0 才记录武装日；已是 0 的后续扣分不再刷新该日，避免拨时间后脱节。
+            if (before > MIN_SCORE && after == MIN_SCORE) {
+                markPenaltyDay(player);
+            }
             player.sendSystemMessage(Component.translatable("gose.score.deduct", actual, after));
         }
         return actual;
@@ -58,8 +65,9 @@ public final class PlayScore {
      */
     public static void deductOnce(Player player, int amount, String rule) {
         if (getScore(player) == INITIAL_SCORE) {
-            // 满分状态自动重置：清掉历史规则标记，避免残留旧标记锁死。
+            // 满分状态自动重置：清掉历史规则标记与扣分日，避免残留旧标记锁死。
             clearFlags(player);
+            player.getPersistentData().remove(PENALTY_DAY_KEY);
         } else if (isRulePenalized(player, rule)) {
             return;
         }
@@ -81,10 +89,26 @@ public final class PlayScore {
         player.getPersistentData().putInt(SCORE_KEY, Math.max(MIN_SCORE, score));
     }
 
+    /**
+     * 扣满（分数到 0）所在自然日；未扣满返回 -1。
+     * 第 1 天演出只在扣满之后的次日（currentDay &gt; penaltyDay）才允许触发。
+     */
+    public static int getPenaltyDay(Player player) {
+        CompoundTag data = player.getPersistentData();
+        return data.contains(PENALTY_DAY_KEY) ? data.getInt(PENALTY_DAY_KEY) : -1;
+    }
+
+    /** 记录本次扣分所在的自然日。 */
+    private static void markPenaltyDay(Player player) {
+        int day = (int) (player.level().getDayTime() / DAY_TICKS);
+        player.getPersistentData().putInt(PENALTY_DAY_KEY, day);
+    }
+
     /** 重置分数并清除所有规则已扣分标记。 */
     public static void reset(Player player) {
         setScore(player, INITIAL_SCORE);
         clearFlags(player);
+        player.getPersistentData().remove(PENALTY_DAY_KEY);
     }
 
     /** 清除该玩家全部规则已扣分标记（先复制键列表再删，避免边遍历边删漏删）。 */

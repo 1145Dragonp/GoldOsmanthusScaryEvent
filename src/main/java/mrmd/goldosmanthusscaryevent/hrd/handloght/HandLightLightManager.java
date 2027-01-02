@@ -160,14 +160,25 @@ public final class HandLightLightManager {
         Vec3 eye = tzr.getEyePosition(partial);
         Vec3 look = tzr.getLookAngle();
 
-        // 追击时常亮；游荡时默认也常亮，只是偶尔进入一段短爆闪（节拍与玩家手电一致：亮 1 灭 1）。
+        // 追击时常亮；day3 追杀主任持续爆闪；白天观望主任手电持续爆闪；游荡默认也常亮，只是偶尔进入一段短爆闪。
         boolean chasing = tzr.isChasing();
+        boolean strobe = tzr.isStrobe();
+        boolean hunter = tzr.isHunter();
         float brightness;
-        if (chasing) {
+        if (hunter) {
+            tzrStrobeActive = false;
+            tzrStrobeTicks = 0;
+            tzrCooldownTicks = 0;
+            brightness = strobeBrightness(partial);
+        } else if (chasing) {
             tzrStrobeActive = false;
             tzrStrobeTicks = 0;
             tzrCooldownTicks = 0;
             brightness = TZR_BRIGHTNESS;
+        } else if (strobe) {
+            tzrStrobeActive = false;
+            tzrCooldownTicks = 0;
+            brightness = strobeBrightness(partial);
         } else {
             brightness = tzrWanderBrightness(mc.level, partial);
         }
@@ -218,6 +229,17 @@ public final class HandLightLightManager {
             return TZR_BRIGHTNESS;
         }
         float phase = (now + partialTick) % STROBE_PERIOD;
+        boolean on = phase < STROBE_PERIOD * STROBE_DUTY;
+        return on ? TZR_BRIGHTNESS : 0.0F;
+    }
+
+    /** 持续爆闪：与玩家手电相同的 7Hz 节拍亮/灭，无冷却。 */
+    private static float strobeBrightness(float partialTick) {
+        Level level = Minecraft.getInstance().level;
+        if (level == null) {
+            return TZR_BRIGHTNESS;
+        }
+        float phase = (level.getGameTime() + partialTick) % STROBE_PERIOD;
         boolean on = phase < STROBE_PERIOD * STROBE_DUTY;
         return on ? TZR_BRIGHTNESS : 0.0F;
     }

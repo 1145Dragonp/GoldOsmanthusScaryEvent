@@ -14,6 +14,7 @@ import mrmd.goldosmanthusscaryevent.mec.entity.tzrsmec.TzrEntity;
 import mrmd.goldosmanthusscaryevent.mec.entity.tzrsmec.TzrFlashNetworking;
 import mrmd.goldosmanthusscaryevent.mec.entity.ruleslist.NoticeRulesNetworking;
 import mrmd.goldosmanthusscaryevent.mec.rules.ScreenshotNetworking;
+import mrmd.goldosmanthusscaryevent.mec.item.IdcarNetworking;
 import mrmd.goldosmanthusscaryevent.reg.*;
 
 /**
@@ -39,6 +40,7 @@ public class MainClass {
     modEventBus.addListener(TzrFlashNetworking::register);
     modEventBus.addListener(NoticeRulesNetworking::register);
     modEventBus.addListener(ScreenshotNetworking::register);
+    modEventBus.addListener(IdcarNetworking::register);
 
 
     }

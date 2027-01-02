@@ -5,6 +5,11 @@
   "item.gose.light.on": "Status: Steady",
   "item.gose.light.strobe": "Status: Strobe",
   "item.gose.light.off": "Status: Off",
+  "item.gose.idcar": "meal card",
+  "item.gose.idcar.on": "Status: Show coordinates",
+  "item.gose.idcar.off": "Status: Hide coordinates",
+  "item.gose.idcar.tips":"Remaining amount: 9999",
+  "item.gose.idcar.coord": "X: %1$s , Z: %2$s",
   "gose.tab": "Gold Osmanthus Scary Event",
   "entity.gose.tzr": "Scary Monster",
   "item.gose.tzr_spawn_egg": "Scary Monster Spawn Egg",
@@ -20,5 +25,10 @@
   "gose.rule.6": "No damaging public property",
   "gose.score.deduct": "Deducted %1$s point(s), %2$s point(s) left",
   "gose.score.get": "%1$s's score: %2$s",
-  "gose.score.set": "Set %2$s's score to %1$s"
+  "gose.score.set": "Set %2$s's score to %1$s",
+  "gose.score.reset": "Reset %1$s's score and penalty flags",
+  "gose.day1.scheduled": "Day 1 cutscene scheduled (in 3 seconds)",
+  "gose.day1.reset": "Reset day-1 cutscene flag for %1$s",
+  "gose.day2.scheduled": "Sleep scare armed; triggers when you sleep",
+  "gose.day2.reset": "Reset day-2 sleep scare flag for %1$s"
 }

@@ -1,6 +1,7 @@
 package mrmd.goldosmanthusscaryevent.reg;
 
 import mrmd.goldosmanthusscaryevent.mec.item.HandLight;
+import mrmd.goldosmanthusscaryevent.mec.item.IdcarItem;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Rarity;
@@ -8,8 +9,6 @@ import net.neoforged.neoforge.common.DeferredSpawnEggItem;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
-
-import java.util.function.Supplier;
 
 import  static mrmd.goldosmanthusscaryevent.MainClass.MODID;
 
@@ -26,7 +25,7 @@ public class Itemreg {
 
     public static final DeferredItem<HandLight> LIGHT = a.register("light", ()-> new HandLight(new Item.Properties()));
 
-    public static final Supplier<Item> IDCAR = a.register("idcar",()->new Item(new Item.Properties().rarity(Rarity.COMMON)));
+    public static final DeferredItem<IdcarItem> IDCAR = a.register("idcar", () -> new IdcarItem(new Item.Properties().rarity(Rarity.COMMON)));
     public static final DeferredItem<DeferredSpawnEggItem> TZR_EGG = a.register("tzr_spawn_egg",
             () -> new DeferredSpawnEggItem(Entity.tzr, 0x1f1f1f, 0xd9c7a3, new Item.Properties()));
 

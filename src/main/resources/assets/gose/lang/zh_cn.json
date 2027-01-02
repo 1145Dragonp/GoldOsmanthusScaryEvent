@@ -6,6 +6,11 @@
   "item.gose.light.on": "状态：常亮",
   "item.gose.light.strobe": "状态：爆闪",
   "item.gose.light.off": "状态：关闭",
+  "item.gose.idcar": "饭卡",
+  "item.gose.idcar.on": "状态：显示坐标",
+  "item.gose.idcar.off": "状态：隐藏坐标",
+  "item.gose.idcar.tips": "剩余金额9999+",
+  "item.gose.idcar.coord": "X: %1$s , Z: %2$s",
   "gose.tab":"金桂恐怖事件",
   "entity.gose.tzr": "主任",
   "item.gose.tzr_spawn_egg": "主任刷怪蛋",
@@ -21,5 +26,10 @@
   "gose.rule.6": "禁止破坏公物",
   "gose.score.deduct": "扣 %1$s 分，剩余 %2$s 分",
   "gose.score.get": "%1$s 的分数：%2$s",
-  "gose.score.set": "已将 %2$s 的分数设为 %1$s"
+  "gose.score.set": "已将 %2$s 的分数设为 %1$s",
+  "gose.score.reset": "已重置 %1$s 的分数与扣分标记",
+  "gose.day1.scheduled": "已排定第 1 天演出（3 秒后）",
+  "gose.day1.reset": "已重置 %1$s 的第 1 天演出标记",
+  "gose.day2.scheduled": "已武装睡觉惊吓，上床后触发",
+  "gose.day2.reset": "已重置 %1$s 的第 2 天睡觉惊吓标记"
 }

@@ -30,7 +30,7 @@ public class EntityCEvent {
         if (!(event.getTarget() instanceof Painting painting)) return;
         if (!isNotice(painting)) return;
         if (!(event.getEntity() instanceof ServerPlayer player)) return;
-        if (!InSchoolD.isInSchool()) return;
+        if (!InSchoolD.isInSchool(player)) return;
 
         player.connection.send(NoticeRulesPayload.INSTANCE);
         event.setCanceled(true);
